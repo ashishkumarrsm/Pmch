@@ -23,6 +23,7 @@ class _employeeDashbordState extends State<employeeDashbord> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         title: Container(
           width: 430,
           height: 40,
@@ -34,7 +35,7 @@ class _employeeDashbordState extends State<employeeDashbord> {
               Icon(Icons.menu, size: 24),
               // ! pmch logo
               Image.asset(
-                'assets/images/PMCH Logo 2.png',
+                'assets/images/PMCH Logo 2-2.png',
                 width: 80,
                 height: 26,
                 fit: BoxFit.cover,
@@ -44,15 +45,34 @@ class _employeeDashbordState extends State<employeeDashbord> {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  Icon(
-                    Icons.notifications_outlined,
-                    size: 30,
-                    color: Colors.black,
+                  InkWell(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: const Text("Popup Title"),
+                            content: const Text(
+                              "This is a simple popup message.",
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context); // close popup
+                                },
+                                child: const Text("OK"),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                    child: Image.asset("./assets/images/notification.png"),
                   ),
 
                   Positioned(
-                    right: -4,
-                    top: -6,
+                    right: -7,
+                    top: -10,
                     child: Container(
                       padding: const EdgeInsets.all(4),
                       decoration: const BoxDecoration(
