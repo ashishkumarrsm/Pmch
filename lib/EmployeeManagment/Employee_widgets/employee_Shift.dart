@@ -26,7 +26,7 @@ class _EmployeeShiftState extends State<EmployeeShift> {
     final headingSize = isTablet ? 34.0 : 28.0;
 
     return Padding(
-      padding: EdgeInsets.all(width * 0.04),
+      padding: EdgeInsets.all(width * 0.001),
       child: Card(
         color: const Color(0xFFF8FAFC),
         elevation: 0,
@@ -40,35 +40,39 @@ class _EmployeeShiftState extends State<EmployeeShift> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               /// HEADER
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                runSpacing: 12,
-                crossAxisAlignment: WrapCrossAlignment.center,
-
+              Row(
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Image.asset(
-                        "assets/images/Icon.png",
-                        width: 24,
-                        height: 24,
-                      ),
-                      const SizedBox(width: 12),
-                      Text(
-                        "${employee.name}'s Shift",
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: titleSize,
-                          fontFamily: "Inter",
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF1E293B),
+                  /// LEFT SIDE (ICON + TEXT)
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Image.asset(
+                          "assets/images/Icon.png",
+                          width: 24,
+                          height: 24,
                         ),
-                      ),
-                    ],
+
+                        const SizedBox(width: 12),
+
+                        Expanded(
+                          child: Text(
+                            "${employee.name}'s Shift",
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: titleSize,
+                              fontFamily: "Inter",
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF1E293B),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+
                   const SizedBox(width: 12),
+
+                  /// RIGHT SIDE (BUTTON)
                   ElevatedButton(
                     onPressed: () {
                       Navigator.push(
@@ -82,9 +86,9 @@ class _EmployeeShiftState extends State<EmployeeShift> {
                       backgroundColor: const Color(0xFF644EE5),
                       foregroundColor: Colors.white,
                       elevation: 0,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.05,
-                        vertical: 14,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -92,34 +96,39 @@ class _EmployeeShiftState extends State<EmployeeShift> {
                     ),
                     child: const Text(
                       "Edit Shift",
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               const Divider(),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
 
               /// SHIFT TYPE
               Text(
                 "Shift Type",
                 style: TextStyle(
                   color: const Color(0xFF64748B),
-                  fontSize: subTitleSize,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: "Inter",
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
 
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.04,
+                  horizontal: width * 0.05,
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF3F0FF),
-                  borderRadius: BorderRadius.circular(20),
+                  color: const Color(0xFFF5F3FF),
+                  borderRadius: BorderRadius.circular(15),
                 ),
                 child: const Text(
                   "Morning",
@@ -130,64 +139,75 @@ class _EmployeeShiftState extends State<EmployeeShift> {
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
 
               /// TIME
               Text(
                 "Time",
                 style: TextStyle(
                   color: const Color(0xFF64748B),
-                  fontSize: subTitleSize,
+                  fontSize: 14,
+                  fontFamily: "Inter",
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
 
               Text(
                 "08:00 AM - 04:00 PM",
                 style: TextStyle(
-                  fontSize: headingSize,
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: const Color(0xFF1E293B),
+                  fontFamily: "Inter",
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
 
               /// DEPARTMENT
               Text(
                 "Department",
                 style: TextStyle(
                   color: const Color(0xFF64748B),
-                  fontSize: subTitleSize,
+                  fontSize: 14,
+                  fontFamily: "Inter",
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
 
               Text(
                 employee.department,
                 style: TextStyle(
-                  fontSize: isTablet ? 22 : 20,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                   color: const Color(0xFF1E293B),
+                  fontFamily: "Inter",
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
 
               /// DATE
               Text(
                 "Date",
                 style: TextStyle(
                   color: const Color(0xFF64748B),
-                  fontSize: subTitleSize,
+                  fontSize: 14,
+                  fontFamily: "Inter",
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
 
               Text(
                 "12 Mar 2026",
                 style: TextStyle(
-                  fontSize: isTablet ? 22 : 20,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                   color: const Color(0xFF1E293B),
+                  fontFamily: "Inter",
                 ),
               ),
             ],

@@ -1,27 +1,37 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:pmch/EmployeeManagment/EmployeeData/employee_LeaveApprovedReqRej_Data.dart';
 
-class LeaveDetailsScreen extends StatelessWidget {
+class LeaveDetailsScreen extends StatefulWidget {
   final LeaveHistoryModel leave;
-
   const LeaveDetailsScreen({super.key, required this.leave});
+
+  @override
+  State<LeaveDetailsScreen> createState() => _LeaveDetailsScreenState();
+}
+
+class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
+  PlatformFile? file;
+  FilePickerResult? result;
 
   @override
   Widget build(BuildContext context) {
     Color statusBgColor;
     Color statusTextColor;
 
-    switch (leave.status.toLowerCase()) {
+    switch (widget.leave.status.toLowerCase()) {
       case "approved":
         statusBgColor = const Color(0xFFE7F6EC);
         statusTextColor = const Color(0xFF12B76A);
         break;
-
       case "rejected":
         statusBgColor = const Color(0xFFFEE4E2);
         statusTextColor = const Color(0xFFF04438);
         break;
-
       default:
         statusBgColor = const Color(0xFFFEF0C7);
         statusTextColor = const Color(0xFFD18B00);
@@ -30,397 +40,378 @@ class LeaveDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: Image.asset(
+            "assets/images/fi_8979605.png",
+            width: 20,
+            height: 20,
+          ),
+        ),
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
         elevation: 0,
-        title: const Text(
-          "Leave Details",
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
+        title: const Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            "Leave Details",
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),
-
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// Leave Type
-              const Text(
-                "Leave Type",
-                style: TextStyle(color: Color(0xff667085), fontSize: 16),
-              ),
-
-              const SizedBox(height: 10),
-
-              Row(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    leave.leaveType,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  const Text(
+                    "Leave Type",
+                    style: TextStyle(color: Color(0xff667085), fontSize: 16),
                   ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Text(
+                        widget.leave.leaveType,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: statusBgColor,
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          widget.leave.status,
+                          style: TextStyle(
+                            color: statusTextColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  _buildField("Leave Category", widget.leave.leaveName),
+                  _buildField("Start Date", widget.leave.startDate),
+                  _buildField("End Date", widget.leave.endDate),
+                  _buildField("Requested Days", widget.leave.requestedDays),
+                  _buildField("Available Leave", widget.leave.availableleave),
+                  _buildField("Applied On", widget.leave.appliedon),
+                  _buildField("leave Reason", widget.leave.reason),
+                  const SizedBox(height: 20),
+                  const Text(
+                    "Document Attached",
+                    style: TextStyle(color: Color(0xff667085), fontSize: 16),
+                  ),
+                  const SizedBox(height: 12),
 
-                  const SizedBox(width: 12),
-
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: statusBgColor,
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: Text(
-                      leave.status,
-                      style: TextStyle(
-                        color: statusTextColor,
-                        fontWeight: FontWeight.w600,
+                  // ✅ FIXED: tap to pick, safe null check on file
+                  InkWell(
+                    onTap: () async => await pickFiles(),
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: const Color(0xffEAECF0)),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          // ✅ FIXED: null-safe image preview
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: file?.path != null
+                                ? Image.file(
+                                    File(file!.path!),
+                                    width: 56,
+                                    height: 56,
+                                    fit: BoxFit.cover,
+                                  )
+                                : Container(
+                                    width: 56,
+                                    height: 56,
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFF3F4F6),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Icon(
+                                      Icons.image_outlined,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  file?.name ?? "No file selected",
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                if (file != null)
+                                  Text(
+                                    "${(file!.size / 1024).toStringAsFixed(1)} KB",
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF6B7280),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 ],
               ),
+            ),
+            Divider(),
 
-              const SizedBox(height: 16),
-              const Divider(),
+            (widget.leave.status.toLowerCase() != "requested")
+                ? Container(child: Text(""))
+                : Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: <Widget>[
+                        Expanded(
+                          flex: 1,
 
-              _buildField("Leave Category", leave.leaveName),
-              _buildField("Start Date", leave.startDate),
-              _buildField("End Date", leave.endDate),
-              _buildField("Requested Days", leave.requestedDays),
-              _buildField("Available Leave", "4.5 Days"),
-              _buildField("Applied On", "10 Mar 2026"),
-
-              const SizedBox(height: 10),
-
-              const Text(
-                "Leave Reason",
-                style: TextStyle(color: Color(0xff667085), fontSize: 16),
-              ),
-
-              const SizedBox(height: 12),
-
-              Text(
-                leave.reason,
-                style: const TextStyle(fontSize: 16, height: 1.6),
-              ),
-
-              const SizedBox(height: 20),
-              const Divider(),
-              const SizedBox(height: 12),
-
-              const Text(
-                "Document Attached",
-                style: TextStyle(color: Color(0xff667085), fontSize: 16),
-              ),
-
-              const SizedBox(height: 12),
-
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xffEAECF0)),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.network(
-                        "https://picsum.photos/200",
-                        width: 55,
-                        height: 55,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-
-                    const SizedBox(width: 12),
-
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "leave_document.jpg",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          SizedBox(height: 4),
-                          Text(
-                            "2 MB",
-                            style: TextStyle(color: Color(0xff667085)),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              /// ✅ ONLY SHOW BUTTONS IF REQUESTED
-              if (leave.status.toLowerCase() == "requested") ...[
-                const SizedBox(height: 30),
-
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () {
-                          showModalBottomSheet(
-                            context: context,
-                            backgroundColor: Colors.white,
-                            isScrollControlled: true,
-
-                            builder: (context) {
-                              return DraggableScrollableSheet(
-                                expand: false,
-
-                                initialChildSize: 0.5,
-                                minChildSize: 0.4,
-                                maxChildSize: 0.9,
-                                builder: (context, scrollController) {
+                          child: ElevatedButton(
+                            onPressed: () {
+                              showModalBottomSheet(
+                                backgroundColor: Colors.white,
+                                context: context,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(20),
+                                  ),
+                                ),
+                                builder: (context) {
                                   return SingleChildScrollView(
-                                    controller: scrollController,
-
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.all(20),
-                                          child: Row(
+                                    scrollDirection: Axis.vertical,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(20),
+                                      // height: 250,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Expanded(
-                                                child: Text(
-                                                  "Reject Leave Request",
-                                                  style: TextStyle(
-                                                    color: Color(0xFF334155),
-                                                    fontSize: 20,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
+                                              const Text(
+                                                "Reject Leave Request",
+                                                style: TextStyle(
+                                                  fontSize: 20,
+                                                  fontFamily: "Inter",
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                              GestureDetector(
+                                              InkWell(
                                                 onTap: () {
                                                   Navigator.pop(context);
                                                 },
                                                 child: Image.asset(
-                                                  "./assets/images/Close Icon.png",
+                                                  "assets/images/Close Icon.png",
                                                 ),
                                               ),
                                             ],
                                           ),
-                                        ),
-
-                                        Divider(height: 1),
-
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 20,
-                                            left: 24,
-                                            right: 24,
-                                          ),
-                                          child: Text(
+                                          Divider(),
+                                          const SizedBox(height: 16),
+                                          const Text(
                                             "Are you sure you want to reject this leave request",
                                             style: TextStyle(
                                               fontWeight: FontWeight.w500,
-                                              fontSize: 16,
                                               fontFamily: "Inter",
-                                              color: Color(0xFF334155),
+                                              fontSize: 16,
                                             ),
                                           ),
-                                        ),
-
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 8,
-                                            left: 24,
-                                            right: 24,
-                                          ),
-                                          child: Text(
+                                          SizedBox(height: 8),
+                                          Text(
                                             "This action cannot be undone",
                                             style: TextStyle(
+                                              fontWeight: FontWeight.w500,
+                                              fontFamily: "Inter",
+                                              fontSize: 14,
                                               color: Color(0xFF64748B),
                                             ),
                                           ),
-                                        ),
 
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 16,
-                                            left: 24,
-                                            right: 24,
-                                          ),
-                                          child: Text(
+                                          SizedBox(height: 16),
+                                          Text(
                                             "Remark",
                                             style: TextStyle(
                                               fontWeight: FontWeight.w500,
+                                              fontFamily: "Inter",
+                                              fontSize: 16,
                                             ),
                                           ),
-                                        ),
-
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 24,
-                                            right: 24,
-                                            top: 8,
-                                            bottom: 20,
-                                          ),
-                                          child: TextField(
-                                            maxLines: 3,
+                                          SizedBox(height: 8),
+                                          TextField(
+                                            minLines: 5,
+                                            maxLines: 5,
                                             decoration: InputDecoration(
-                                              border: OutlineInputBorder(),
                                               hintText: "Enter remark",
-                                            ),
-                                          ),
-                                        ),
-                                        Divider(),
-
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 24,
-                                            vertical: 16,
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              // Cancel Button
-                                              Expanded(
-                                                child: OutlinedButton(
-                                                  onPressed: () {
-                                                    Navigator.pop(context);
-                                                  },
-
-                                                  style: OutlinedButton.styleFrom(
-                                                    backgroundColor: Color(
-                                                      0xFFEDE9FE,
-                                                    ),
-                                                    side: BorderSide.none,
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                          vertical: 14,
-                                                        ),
-                                                    shape: RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            8,
-                                                          ),
-                                                    ),
-                                                  ),
-                                                  child: Text(
-                                                    "Cancel",
-                                                    style: TextStyle(
-                                                      color: Color(0xFF644EE5),
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                    ),
-                                                  ),
+                                              hintStyle: TextStyle(
+                                                color: Color(0xFF9CA3AF),
+                                              ),
+                                              border: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                borderSide: const BorderSide(
+                                                  color: Color(0xFF9CA3AF),
+                                                ),
+                                              ),
+                                              enabledBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                borderSide: const BorderSide(
+                                                  color: Color(0xFF9CA3AF),
+                                                  width: 1,
                                                 ),
                                               ),
 
-                                              SizedBox(width: 12),
-
-                                              // Reject Button
+                                              focusedBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                borderSide: const BorderSide(
+                                                  color: Color(
+                                                    0xFF9CA3AF,
+                                                  ), // Purple when focused
+                                                  width: 2,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(height: 24),
+                                          Row(
+                                            children: [
                                               Expanded(
                                                 child: ElevatedButton(
                                                   onPressed: () {
-                                                    // TODO: reject action
+                                                    Navigator.pop(context);
                                                   },
                                                   style: ElevatedButton.styleFrom(
-                                                    backgroundColor: Color(
-                                                      0xFFDC2626,
-                                                    ),
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                          vertical: 14,
-                                                        ),
+                                                    elevation: 0,
+                                                    backgroundColor:
+                                                        const Color(
+                                                          0xFFEDE9FE,
+                                                        ), // button background
+                                                    foregroundColor: Color(
+                                                      0xFF644EE5,
+                                                    ), // text color
+
                                                     shape: RoundedRectangleBorder(
                                                       borderRadius:
                                                           BorderRadius.circular(
-                                                            8,
-                                                          ),
+                                                            12,
+                                                          ), // border radius
                                                     ),
                                                   ),
-                                                  child: Text(
-                                                    "Yes, Reject",
-                                                    style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.w600,
+                                                  child: const Text("Cancel"),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: ElevatedButton(
+                                                  onPressed: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  style: ElevatedButton.styleFrom(
+                                                    elevation: 0,
+                                                    backgroundColor:
+                                                        const Color(
+                                                          0xFFDC2626,
+                                                        ), // button background
+                                                    foregroundColor: Colors
+                                                        .white, // text color
+
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            12,
+                                                          ), // border radius
+                                                      side: const BorderSide(
+                                                        color: Color(
+                                                          0xFFB91C1C,
+                                                        ), // border color
+                                                        width:
+                                                            2, // border width
+                                                      ),
                                                     ),
+                                                  ),
+                                                  child: const Text(
+                                                    "Yes, Reject",
                                                   ),
                                                 ),
                                               ),
                                             ],
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   );
                                 },
                               );
                             },
-                          );
-                        },
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(50),
-                          backgroundColor: Color(0xFFFEE2E2),
-                          side: BorderSide.none,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                            style: ElevatedButton.styleFrom(
+                              elevation: 0,
+                              backgroundColor: const Color(0xFFFEE2E2),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: const Text(
+                              "Reject",
+                              style: TextStyle(color: Color(0xFFDC2626)),
+                            ),
                           ),
                         ),
-                        child: const Text(
-                          "Reject",
-                          style: TextStyle(
-                            color: Color(0xFFDC2626),
-                            fontSize: 14,
-                            fontFamily: "Inter",
-                            fontWeight: FontWeight.w600,
+                        SizedBox(width: 12),
+                        Expanded(
+                          flex: 1,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              elevation: 0,
+                              backgroundColor: Color(0xFF644EE5),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: const Text(
+                              "Approve",
+                              style: TextStyle(color: Colors.white),
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
-
-                    const SizedBox(width: 12),
-
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF644EE5),
-                          minimumSize: const Size.fromHeight(50),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: const Text(
-                          "Approve",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontFamily: "Inter",
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-
-              const SizedBox(height: 20),
-            ],
-          ),
+                  ),
+          ],
         ),
       ),
     );
@@ -440,9 +431,118 @@ class LeaveDetailsScreen extends StatelessWidget {
           value,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
         ),
-        const SizedBox(height: 16),
         const Divider(),
       ],
+    );
+  }
+
+  // ✅ FIXED: bottom sheet with gallery + camera + permission handling
+  Future<void> pickFiles() async {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Gallery'),
+              onTap: () async {
+                Navigator.pop(context);
+                try {
+                  result = await FilePicker.pickFiles(
+                    type: FileType.image,
+                  ); // ✅ FIXED: .platform added
+                  if (result == null) return;
+                  setState(() {
+                    file = result!.files.first;
+                  });
+                } catch (e) {
+                  _showErrorSnackbar(
+                    "Gallery access failed. Please allow permission.",
+                  );
+                }
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Camera'),
+              onTap: () async {
+                Navigator.pop(context);
+                await _pickFromCamera();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ✅ Camera with full permission handling
+  Future<void> _pickFromCamera() async {
+    try {
+      final status = await Permission.camera.status;
+
+      if (status.isDenied) {
+        final requested = await Permission.camera.request();
+        if (requested.isDenied) {
+          _showErrorSnackbar("Camera permission denied.");
+          return;
+        }
+      }
+
+      if (status.isPermanentlyDenied) {
+        _showPermissionDialog();
+        return;
+      }
+
+      final ImagePicker picker = ImagePicker();
+      final XFile? pickedFile = await picker.pickImage(
+        source: ImageSource.camera,
+      );
+      if (pickedFile == null) return;
+
+      // ✅ FIXED: setState is NOT async — get size before setState
+      final fileSize = await pickedFile.length();
+      setState(() {
+        file = PlatformFile(
+          name: pickedFile.name,
+          size: fileSize,
+          path: pickedFile.path,
+        );
+      });
+    } catch (e) {
+      _showErrorSnackbar("Camera not available on this device.");
+    }
+  }
+
+  void _showErrorSnackbar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), backgroundColor: Colors.red),
+    );
+  }
+
+  void _showPermissionDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Camera Permission"),
+        content: const Text(
+          "Camera access is permanently denied. Please enable it from app settings.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              openAppSettings();
+            },
+            child: const Text("Open Settings"),
+          ),
+        ],
+      ),
     );
   }
 }

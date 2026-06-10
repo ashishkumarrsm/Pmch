@@ -18,6 +18,20 @@ class _EmployeeEditshiftState extends State<EmployeeEditshift> {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: isStart ? shiftStart : shiftEnd,
+
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            timePickerTheme: const TimePickerThemeData(
+              backgroundColor: Color(0xFFFFFFFF), // 👈 BACKGROUND COLOR
+              hourMinuteTextColor: Color(0xFF1E293B),
+              dialHandColor: Color(0xFF644EE5),
+              dialBackgroundColor: Colors.white,
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
 
     if (picked != null) {
@@ -52,8 +66,8 @@ class _EmployeeEditshiftState extends State<EmployeeEditshift> {
         child: DropdownButton<String>(
           value: items.contains(value) ? value : items.first,
           isExpanded: true,
+          dropdownColor: const Color(0xFFFFFFFF),
           icon: const Icon(Icons.keyboard_arrow_down_rounded),
-
           style: const TextStyle(fontSize: 16, color: Color(0xFF1E293B)),
           items: items
               .map((item) => DropdownMenuItem(value: item, child: Text(item)))
@@ -122,7 +136,20 @@ class _EmployeeEditshiftState extends State<EmployeeEditshift> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text("Edit Shift"),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Image.asset(
+            "assets/images/fi_8979605.png",
+            width: 20,
+            height: 20,
+          ),
+        ),
+        title: Align(
+          alignment: Alignment.centerLeft,
+          child: const Text("Edit Shift"),
+        ),
         centerTitle: true,
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,

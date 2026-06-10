@@ -26,10 +26,30 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          title: const Text("Employee Details"),
+          leading: IconButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            icon: Image.asset(
+              "assets/images/fi_8979605.png",
+              width: 20,
+              height: 20,
+            ),
+          ),
+          title: Align(
+            alignment: Alignment.centerLeft,
+            child: const Text(
+              "Employee Details",
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
           backgroundColor: Colors.white,
           surfaceTintColor: Colors.white,
           elevation: 0,
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(16),
+            child: Container(color: Colors.grey.shade300, height: 1),
+          ),
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -45,7 +65,7 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
                     child: Text(
                       employee.name.substring(0, 2).toUpperCase(),
                       style: const TextStyle(
-                        fontSize: 28,
+                        fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF1E293B),
                       ),
@@ -61,8 +81,9 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
                         Text(
                           employee.name,
                           style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            fontFamily: "Inter",
                             color: Color(0xFF1E293B),
                           ),
                         ),
@@ -71,10 +92,10 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
 
                         Row(
                           children: [
-                            const Icon(
-                              Icons.phone_outlined,
-                              size: 18,
-                              color: Color(0xFF64748B),
+                            Image.asset(
+                              "assets/images/Vector.png",
+                              width: 18,
+                              height: 18,
                             ),
                             const SizedBox(width: 5),
                             Text(
@@ -82,6 +103,8 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
                               style: const TextStyle(
                                 color: Color(0xFF64748B),
                                 fontSize: 16,
+                                fontFamily: "Inter",
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ],
@@ -119,19 +142,15 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
               // Tabs
               Column(
                 children: [
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        buildTab("Employee Info", 0),
-                        buildTab("Attendance", 1),
-                        buildTab("Leaves", 2),
-                        buildTab("Shift", 3),
-                      ],
-                    ),
+                  Row(
+                    children: [
+                      Expanded(child: buildTab("Employee Info", 0)),
+                      Expanded(child: buildTab("Attendance", 1)),
+                      Expanded(child: buildTab("Leaves", 2)),
+                      Expanded(child: buildTab("Shift", 3)),
+                    ],
                   ),
 
-                  // 🔥 Divider under tabs
                   const Divider(
                     height: 1,
                     color: Color(0xFFE2E8F0),
@@ -140,8 +159,7 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
                 ],
               ),
 
-              // const SizedBox(height: 20),
-              const SizedBox(height: 15),
+              const SizedBox(height: 20),
               Container(child: getTabContent()),
             ],
           ),
@@ -163,6 +181,7 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
         margin: const EdgeInsets.symmetric(horizontal: 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Text(
               title,
@@ -171,7 +190,7 @@ class _EmployeeDetailsState extends State<EmployeeDetails> {
                     ? const Color(0xFF644EE5)
                     : const Color(0xFF64748B),
                 fontWeight: FontWeight.w600,
-                fontSize: 16,
+                fontSize: 14,
                 fontFamily: "Inter",
               ),
             ),

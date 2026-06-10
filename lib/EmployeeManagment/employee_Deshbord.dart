@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pmch/EmployeeManagment/EmployeeData/allEmployeeData.dart';
+import 'package:pmch/EmployeeManagment/Employee_widgets/navbar.dart';
 import 'package:pmch/EmployeeManagment/employee_Card.dart';
 
 class employeeDashbord extends StatefulWidget {
@@ -20,9 +21,16 @@ class _employeeDashbordState extends State<employeeDashbord> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
+      drawer: Drawer(
+        child: Navbar(),
         backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+      ),
+
+      appBar: AppBar(
+        // automaticallyImplyLeading: false,
+        backgroundColor: Colors.white,
+
         surfaceTintColor: Colors.white,
         title: Container(
           width: 430,
@@ -31,9 +39,6 @@ class _employeeDashbordState extends State<employeeDashbord> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              //   ! icon
-              Icon(Icons.menu, size: 24),
-              // ! pmch logo
               Image.asset(
                 'assets/images/PMCH Logo 2-2.png',
                 width: 80,

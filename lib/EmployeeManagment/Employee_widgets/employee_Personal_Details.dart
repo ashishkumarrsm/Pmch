@@ -24,82 +24,188 @@ class _EmployeePersonalDetailsState extends State<EmployeePersonalDetails> {
           const Text(
             "Personal Details",
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: Color(0xFF64748B),
+              fontFamily: "Inter",
             ),
           ),
 
           const Divider(),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
 
+          /// ROW 1
           Row(
             children: [
-              Expanded(child: detailItem("Employee Name", employee.name)),
-              Expanded(child: detailItem("UID", employee.id)),
-            ],
-          ),
-
-          const SizedBox(height: 25),
-
-          Row(
-            children: [
-              Expanded(child: detailItem("Gender", employee.gender)),
-              Expanded(child: detailItem("Email Address", employee.email)),
-            ],
-          ),
-
-          const SizedBox(height: 25),
-
-          Row(
-            children: [
-              Expanded(child: detailItem("Mobile Number", employee.mobile)),
-              Expanded(child: detailItem("Position", employee.position)),
-            ],
-          ),
-
-          const SizedBox(height: 25),
-
-          Row(
-            children: [
-              Expanded(child: detailItem("Department", employee.department)),
               Expanded(
-                child: detailItem("Years of Service", employee.yearsOfService),
+                child: detailItem(
+                  "Employee Name",
+                  employee.name,
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: detailItem(
+                  "UID",
+                  employee.id,
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
               ),
             ],
           ),
 
-          const SizedBox(height: 25),
+          const SizedBox(height: 16),
 
-          detailItem("Join Date", employee.joinDate),
+          /// ROW 2
+          Row(
+            children: [
+              Expanded(
+                child: detailItem(
+                  "Gender",
+                  employee.gender,
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: detailItem(
+                  "Email Address",
+                  employee.email,
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 16),
+
+          /// ROW 3
+          Row(
+            children: [
+              Expanded(
+                child: detailItem(
+                  "Mobile Number",
+                  employee.mobile,
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: detailItem(
+                  "Position",
+                  employee.position,
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 16),
+
+          /// ROW 4
+          Row(
+            children: [
+              Expanded(
+                child: detailItem(
+                  "Department",
+                  employee.department,
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: detailItem(
+                  "Years of Service",
+                  employee.yearsOfService.toString(),
+                  valueStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF1E293B),
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 16),
+
+          /// LAST ITEM
+          detailItem(
+            "Join Date",
+            employee.joinDate,
+            valueStyle: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF1E293B),
+              fontFamily: "Inter",
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget detailItem(String title, String value) {
+  /// 🔥 SINGLE CLEAN DETAIL WIDGET
+  Widget detailItem(String label, String value, {TextStyle? valueStyle}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          title,
+          label,
           style: const TextStyle(
-            color: Color(0xFF64748B),
-            fontSize: 14,
+            fontSize: 12,
+            color: Color(0xFF71717A),
             fontWeight: FontWeight.w500,
           ),
         ),
-
-        const SizedBox(height: 5),
-
+        const SizedBox(height: 4),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color: Color(0xFF1E293B),
-          ),
+          style:
+              valueStyle ??
+              const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF1E293B),
+              ),
         ),
       ],
     );

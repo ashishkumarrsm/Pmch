@@ -6,6 +6,8 @@ class LeaveHistoryModel {
   final String requestedDays;
   final String reason;
   final String status;
+  final String availableleave;
+  final String appliedon;
 
   LeaveHistoryModel({
     required this.leaveName,
@@ -15,6 +17,8 @@ class LeaveHistoryModel {
     required this.requestedDays,
     required this.reason,
     required this.status,
+    required this.availableleave,
+    required this.appliedon,
   });
 }
 
@@ -25,6 +29,8 @@ final List<LeaveHistoryModel> requestedLeaves = [
     startDate: "12 Mar 2026",
     endDate: "13 Mar 2026",
     requestedDays: "2",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
     reason:
         "I am writing to request a two-day leave of absence for a family function.",
     status: "Requested",
@@ -38,6 +44,8 @@ final List<LeaveHistoryModel> requestedLeaves = [
     requestedDays: "1",
     reason: "Feeling unwell and need medical rest for the day.",
     status: "Requested",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 
   LeaveHistoryModel(
@@ -48,6 +56,8 @@ final List<LeaveHistoryModel> requestedLeaves = [
     requestedDays: "2",
     reason: "Need leave to complete some important personal work.",
     status: "Requested",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 ];
 
@@ -60,6 +70,8 @@ final List<LeaveHistoryModel> approvedLeaves = [
     requestedDays: "3",
     reason: "Medical treatment and doctor advised complete rest.",
     status: "Approved",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 
   LeaveHistoryModel(
@@ -70,6 +82,8 @@ final List<LeaveHistoryModel> approvedLeaves = [
     requestedDays: "2",
     reason: "Attending a family wedding ceremony.",
     status: "Approved",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 
   LeaveHistoryModel(
@@ -80,6 +94,8 @@ final List<LeaveHistoryModel> approvedLeaves = [
     requestedDays: "4",
     reason: "Planned vacation with family.",
     status: "Approved",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 ];
 
@@ -92,6 +108,8 @@ final List<LeaveHistoryModel> rejectedLeaves = [
     requestedDays: "1",
     reason: "Personal emergency at home.",
     status: "Rejected",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 
   LeaveHistoryModel(
@@ -102,6 +120,8 @@ final List<LeaveHistoryModel> rejectedLeaves = [
     requestedDays: "3",
     reason: "Requested leave during a critical work period.",
     status: "Rejected",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 
   LeaveHistoryModel(
@@ -112,5 +132,7 @@ final List<LeaveHistoryModel> rejectedLeaves = [
     requestedDays: "3",
     reason: "Insufficient leave balance available.",
     status: "Rejected",
+    availableleave: "4",
+    appliedon: "10 Mar 2026",
   ),
 ];

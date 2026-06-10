@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pmch/EmployeeManagment/Employee_widgets/employee_Request_CompOff_Leave_Page.dart';
 
 import '../EmployeeData/employee_LeavesData.dart';
 
@@ -12,24 +13,65 @@ class LeaveCard extends StatelessWidget {
     final progress = leave.usedLeaves / leave.totalLeaves;
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Color(0xFFF8FAFC),
+        color: const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: Colors.grey.shade300),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            leave.title,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          /// Title + Button
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                leave.title,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+              /// Show button only for Comp Off Leave
+              if (leave.title == "Comp Off Leave")
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => EmployeeRequestCompoffLeavePage(),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFF644EE5),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 2,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    "Apply Leave",
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: "Inter",
+                    ),
+                  ),
+                ),
+            ],
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           const Divider(),
-
           const SizedBox(height: 20),
 
           Row(
