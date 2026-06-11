@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pmch/EmployeeManagment/EmployeeData/allEmployeeData.dart';
 import 'package:pmch/EmployeeManagment/Employee_widgets/navbar.dart';
+import 'package:pmch/EmployeeManagment/Map/main_Map_Deshbord.dart';
 import 'package:pmch/EmployeeManagment/employee_Card.dart';
 
 class employeeDashbord extends StatefulWidget {
@@ -39,6 +40,15 @@ class _employeeDashbordState extends State<employeeDashbord> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MainMapDeshbord()),
+                  );
+                },
+                child: Icon(Icons.map_sharp),
+              ),
               Image.asset(
                 'assets/images/PMCH Logo 2-2.png',
                 width: 80,

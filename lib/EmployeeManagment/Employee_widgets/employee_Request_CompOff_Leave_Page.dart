@@ -510,7 +510,7 @@ class _EmployeeRequestCompoffLeavePageState
               onTap: () async {
                 Navigator.pop(context);
                 // Pick from gallery using FilePicker
-                result = await FilePicker.pickFiles(type: FileType.image);
+                result = await FilePicker.platform.pickFiles(type: FileType.image);
                 if (result == null) return;
                 setState(() {
                   file = result!.files.first;

@@ -22,9 +22,9 @@ class _EmployeeDocumentAttachedState extends State<EmployeeDocumentAttached> {
     );
   }
 
-  void PickFiless() async {
-    FilePickerResult? result = await FilePicker.pickFiles();
+  void PickFiless() async { 
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
     if (result == null) return;
-    PlatformFile file = result!.files.first;
+    PlatformFile file = result.files.first;
   }
 }

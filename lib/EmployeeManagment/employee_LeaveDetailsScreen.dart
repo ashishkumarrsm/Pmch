@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:pmch/EmployeeManagment/EmployeeData/employee_LeaveApprovedReqRej_Data.dart';
@@ -449,7 +450,7 @@ class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
               onTap: () async {
                 Navigator.pop(context);
                 try {
-                  result = await FilePicker.pickFiles(
+                  result = await FilePicker.platform.pickFiles(
                     type: FileType.image,
                   ); // ✅ FIXED: .platform added
                   if (result == null) return;
@@ -539,7 +540,10 @@ class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
               Navigator.pop(context);
               openAppSettings();
             },
-            child: const Text("Open Settings"),
+            child: Text(
+              "Open Settings",
+              style: GoogleFonts.inter(fontSize: 12),
+            ),
           ),
         ],
       ),
